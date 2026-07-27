@@ -1,0 +1,485 @@
+\documentclass[10pt,landscape]{article}
+\usepackage{multicol}
+\usepackage{calc}
+\usepackage{ifthen}
+\usepackage[landscape]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+% 1cm page margins for A4 sheets
+\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm}
+
+
+
+% Turn off header and footer
+\pagestyle{empty}
+
+
+% Redefine section commands to use less space
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+
+% Define BibTeX command
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Don't print section numbers
+\setcounter{secnumdepth}{0}
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+
+
+% -----------------------------------------------------------------------
+
+\begin{document}
+
+\raggedright
+\footnotesize
+\begin{multicols}{3}
+
+
+\begin{center}
+     \Large{\textbf{Math Cheat Sheet}} \\
+\end{center}
+
+
+\section{Algebra}
+
+
+
+\subsection{Polynomial long division}
+
+https://en.wikipedia.org/wiki/Polynomial_long_division
+
+
+\subsection{Synthetic division}
+
+
+https://en.wikipedia.org/wiki/Synthetic_division
+
+
+\section{Series and Expansions}
+
+
+
+\subsection{Taylor Series}
+
+\[
+f(x) =
+\sum_{n=0}^{\infty}
+\frac{f^{(n)}(a)}{n!}(x-a)^n
+\]
+
+
+\subsection{Maclaurin Series of Common Functions}
+
+\[
+e^x =
+\sum_{n=0}^{\infty}
+\frac{x^n}{n!}
+\]
+
+\[
+\sin x =
+\sum_{n=0}^{\infty}
+(-1)^n \frac{x^{2n+1}}{(2n+1)!}
+\]
+
+\[
+\cos x =
+\sum_{n=0}^{\infty}
+(-1)^n \frac{x^{2n}}{(2n)!}
+\]
+
+
+\section{Limits}
+
+\[
+\lim_{x \to a} f(x) = L
+\]
+
+\[
+\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\]
+
+\[
+\lim_{x \to 0} \frac{\sin x}{x} = 1
+\]
+
+\[
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
+\]
+
+
+\section{Summation}
+%
+% === General identities ===
+% : <math>\sum_{n=s}^t C\cdot f(n) = C\cdot \sum_{n=s}^t f(n) \quad</math> ([[distributivity]])<ref name="vpr">{{cite book
+%  | last1 = Varberg | first1 = Dale E.
+%  | last2 = Purcell | first2 = Edwin J.
+%  | last3 = Rigdon | first3 = Steven E.
+%  | title = Calculus
+%  | year = 2007
+%  | publisher = [[Pearson Prentice Hall]]
+%  | edition = 9th
+%  | isbn = 978-0131469686
+%  | page = 217
+% }}</ref>
+% : <math>\sum_{n=s}^t f(n) \pm \sum_{n=s}^{t} g(n) = \sum_{n=s}^t \left(f(n) \pm g(n)\right)\quad</math> ([[commutativity]] and [[associativity]])<ref name="vpr"/>
+% : <math>\sum_{n=s}^t f(n) = \sum_{n=s+p}^{t+p} f(n-p)\quad</math> (index shift)
+% : <math>\sum_{n\in B} f(n) = \sum_{m\in A} f(\sigma(m)), \quad</math> for a [[bijection]] {{mvar|σ}} from a [[finite set]] {{mvar|A}} onto a set {{mvar|B}} (index change); this generalizes the preceding formula.
+% : <math>\sum_{n=s}^t f(n) =\sum_{n=s}^j f(n) + \sum_{n=j+1}^t f(n)\quad</math> (splitting a sum, using [[associativity]])
+% : <math>\sum_{n=a}^{b}f(n)=\sum_{n=0}^{b}f(n)-\sum_{n=0}^{a-1}f(n)\quad</math> (a variant of the preceding formula)
+% : <math>\sum_{n=s}^t f(n) = \sum_{n=0}^{t-s} f(t-n)\quad</math> (the sum from the first term up to the last is equal to the sum from the last down to the first)
+% : <math>\sum_{n=0}^t f(n) = \sum_{n=0}^{t} f(t-n)\quad</math> (a particular case of the formula above)
+% : <math>\sum_{i=k_0}^{k_1}\sum_{j=l_0}^{l_1} a_{i,j} = \sum_{j=l_0}^{l_1}\sum_{i=k_0}^{k_1} a_{i,j}\quad</math> (commutativity and associativity, again)
+% : <math>\sum_{k\le j \le i\le n} a_{i,j} = \sum_{i=k}^n\sum_{j=k}^i a_{i,j} = \sum_{j=k}^n\sum_{i=j}^n a_{i,j} =
+% \sum_{j=0}^{n-k}\sum_{i=k}^{n-j} a_{i+j,i}\quad</math> (another application of commutativity and associativity)
+% : <math>\sum_{n=2s}^{2t+1} f(n) = \sum_{n=s}^t f(2n) + \sum_{n=s}^t f(2n+1)\quad</math> (splitting a sum into its [[parity (mathematics)|odd]] and [[parity (mathematics)|even]] parts, for even indexes)
+% : <math>\sum_{n=2s+1}^{2t} f(n) = \sum_{n=s+1}^t f(2n) + \sum_{n=s+1}^t f(2n-1)\quad</math> (splitting a sum into its odd and even parts, for odd indexes)
+% : <math>\sum_{n=s}^t \log_b f(n) = \log_b \prod_{n=s}^t f(n)\quad</math> (the [[logarithm]] of a product is the sum of the logarithms of the factors)
+% : <math>C^{\sum\limits_{n=s}^t f(n) } = \prod_{n=s}^t C^{f(n)}\quad</math> (the [[exponentiation|exponential]] of a sum is the product of the exponential of the summands)
+% : <math>\sum^{k}_{m = 0}\sum^{m}_{n = 0}f(m,n)=\sum^{k}_{m = 0}\sum^{k}_{n = m}f(n,m),\quad</math>for any function <math display="inline">f</math> from <math display="inline">\mathbb{Z}\times\mathbb{Z}</math>.
+%
+% === Powers and logarithm of arithmetic progressions ===
+% : <math>\sum_{i=1}^n c = nc\quad</math> for every {{mvar|c}} that does not depend on {{mvar|i}}
+% : <math>\sum_{i=0}^n i = \sum_{i=1}^n i = \frac{n(n+1)}{2}\qquad</math> (Sum of the simplest [[arithmetic progression]], consisting of the first ''n'' natural numbers.){{r|CRC|p=52}}
+% : <math>\sum_{i=1}^n (2i-1) = n^2\qquad</math> (Sum of first odd natural numbers)
+% : <math>\sum_{i=0}^{n} 2i = n(n+1)\qquad</math> (Sum of first even natural numbers)
+% : <math>\sum_{i=1}^{n} \log i = \log (n!)\qquad</math> (A sum of [[logarithm]]s is the logarithm of the product)
+% : <math>\sum_{i=0}^n i^2 = \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6} = \frac{n^3}{3} + \frac{n^2}{2} + \frac{n}{6}\qquad</math> (Sum of the first [[square number|squares]], see [[square pyramidal number]].) {{r|CRC|p=52}}
+% : <math>\sum_{i=0}^n i^3 = \biggl(\sum_{i=0}^n i \biggr)^2 = \left(\frac{n(n+1)}{2}\right)^2 = \frac{n^4}{4} + \frac{n^3}{2} + \frac{n^2}{4}\qquad</math> ([[Nicomachus's theorem]]) {{r|CRC|p=52}}
+%
+% More generally, one has [[Faulhaber's formula]] for <math>p>1</math>
+% : <math> \sum_{k=1}^n k^{p} = \frac{n^{p+1}}{p+1} + \frac{1}{2}n^p + \sum_{k=2}^p \binom p k \frac{B_k}{p-k+1}\,n^{p-k+1},</math>
+% where <math>B_k</math> denotes a [[Bernoulli number]], and <math>\binom p k</math> is a [[binomial coefficient]].
+%
+% === Summation index in exponents ===
+% In the following summations, {{mvar|a}} is assumed to be different from 1.
+%
+% : <math>\sum_{i=0}^{n-1} a^i = \frac{1-a^n}{1-a}</math> (sum of a [[geometric progression]])
+% : <math>\sum_{i=0}^{n-1} \frac{1}{2^i} = 2-\frac{1}{2^{n-1}}</math> (special case for {{math|1=''a'' = 1/2}})
+% : <math>\sum_{i=0}^{n-1} i a^i =\frac{a-na^n+(n-1)a^{n+1}}{(1-a)^2}</math> ({{mvar|a}} times the derivative with respect to {{mvar|a}} of the geometric progression)
+% : <math>\begin {align}
+% \sum_{i= 0}^{n-1} \left(b + i d\right) a^i &= b \sum_{i= 0}^{n-1} a^i + d \sum_{i= 0}^{n-1} i a^i\\
+%  & = b \left(\frac{1-a^n}{1-a}\right) + d \left(\frac{a-na^n+(n-1)a^{n+1}}{(1-a)^2}\right)\\
+%  & = \frac{b(1-a^n) - (n - 1)d a^n}{1 - a}+\frac{da(1 - a^{n - 1})}{(1 - a)^2}
+% \end {align}</math>
+% :::(sum of an [[arithmetico–geometric sequence]])
+%
+% === Binomial coefficients and factorials ===
+% {{Main|Binomial coefficient#Sums of the binomial coefficients}}
+%
+% There exist very many summation identities involving binomial coefficients (a whole chapter of ''[[Concrete Mathematics]]'' is devoted to just the basic techniques). Some of the most basic ones are the following.
+%
+% ====Involving the binomial theorem====
+% : <math>\sum_{i=0}^n {n \choose i}a^{n-i} b^i=(a + b)^n,</math> the [[binomial theorem]]
+% : <math>\sum_{i=0}^n {n \choose i} = 2^n,</math> the special case where {{math|1=''a'' = ''b'' = 1}}
+% : <math>\sum_{i=0}^n {n \choose i}p^i (1-p)^{n-i}=1</math>, the special case where {{math|1=''p'' = ''a'' = 1 − ''b''}}, which, for <math>0 \le p \le 1,</math> expresses the sum of the [[binomial distribution]]
+% : <math>\sum_{i=0}^{n} i{n \choose i} = n(2^{n-1}),</math> the value at {{math|1=''a'' = ''b'' = 1}} of the [[derivative]] with respect to {{mvar|a}} of the binomial theorem
+% : <math>\sum_{i=0}^n \frac{n \choose i}{i+1} = \frac{2^{n+1}-1}{n+1},</math> the value at {{math|1=''a'' = ''b'' = 1}} of the [[antiderivative]] with respect to {{mvar|a}} of the binomial theorem
+%
+% ==== Involving permutation numbers====
+% In the following summations, <math>{}_{n}P_{k}</math> is the number of [[k-permutation|{{math|''k''}}-permutations of {{math|''n''}}]].
+% : <math>\sum_{i=0}^{n} {}_{i}P_{k}{n \choose i} = {}_{n}P_{k}(2^{n-k})</math>
+% : <math>\sum_{i=1}^n {}_{i+k}P_{k+1} = \sum_{i=1}^n \prod_{j=0}^k (i+j) = \frac{(n+k+1)!}{(n-1)!(k+2)}</math>
+% : <math>\sum_{i=0}^{n} i!\cdot{n \choose i} = \sum_{i=0}^{n} {}_{n}P_{i} = \lfloor n! \cdot e \rfloor, \quad n \in \mathbb{Z}^+</math>, where  and <math>\lfloor x\rfloor</math> denotes the [[floor function]].
+%
+% ====Others====
+% : <math>\sum_{k=0}^{m} \binom{n+k}{n} = \binom{n+m+1}{n+1}</math>
+% : <math>\sum_{i=k}^{n} {i \choose k} = {n+1 \choose k+1}</math>
+% : <math>\sum_{i=0}^n i\cdot i! = (n+1)! - 1</math>
+% : <math>\sum_{i=0}^n {m+i-1 \choose i} = {m+n \choose n}</math>
+% :<math>\sum_{i=0}^n {n \choose i}^2 = {2n \choose n}</math>
+% :<math>\sum_{i=0}^n \frac{1}{i!} = \frac{\lfloor n!\; e \rfloor}{n!}</math>
+%
+% ===Harmonic numbers===
+%
+% : <math>\sum_{i=1}^n \frac{1}{i} = H_n\quad</math> (the {{mvar|n}}th [[harmonic number]])
+% : <math>\sum_{i=1}^n \frac{1}{i^k} = H^{(k)}_n\quad</math> (a [[generalized harmonic number]])
+
+
+\section{Finite Iterated product}
+
+% * <math>\prod_{k=m}^{n} (rf(k))=r^{n-m+1}\prod_{k=m}^{n}f(k)</math>
+% * <math>\prod_{k=m}^{n}f(k)g(k)=\left(\prod_{k=m}^{n}f(k)\right)\left(\prod_{k=m}^{n}g(k)\right)</math>
+% * <math>\prod_{k=m}^{n}\frac{f(k)}{g(k)}=\frac{\prod_{k=m}^{n}f(k)}{\prod_{k=m}^{n}g(k)}</math>
+% * <math>\prod_{k=m}^{n}f(k)=\prod_{k=m+r}^{n+r}f(k-r)</math>
+% * <math>\prod_{k=m}^{r}f(k)\prod_{k=r+1}^{n}f(k)=\prod_{k=m}^{n}f(k)</math>
+% * <math>\ln!\left(\prod_{k=m}^{n}f(k)\right)=\sum_{k=m}^{n}\ln f(k)</math>
+% * <math>\prod_{k=1}^{n}k=n!</math>
+% * <math>\prod_{k=m}^{n}k=\frac{n!}{(m-1)!}</math>
+% * <math>\prod_{k=m}^{n}r=r^{,n-m+1}</math>
+% * <math>\prod_{k=1}^{n}\frac{r-k+1}{k}=\binom{r}{n}</math>
+% * <math>\prod_{k=m}^{n}\frac{k+1}{k}=\frac{n+1}{m}</math> (a telescoping product)
+% * <math>\prod_{k=0}^{\lceil n/2\rceil-1}(n-2k)=n!!</math>
+% * <math>\prod_{k=0}^{n}r^k=r^{\sum_{k=0}^{n}k}=r^{n(n+1)/2}</math>
+% * <math>\prod_{k=0}^{n}r^{f(k)}=r^{\sum_{k=0}^{n}f(k)}</math>
+
+
+
+
+
+\section{Riemann summation methods}
+
+% The four Riemann summation methods are usually best approached with subintervals of equal size. The interval {{Closed-closed|''a'', ''b''}} is therefore divided into <math> n </math> subintervals, each of length
+% <math display="block">\Delta x = \frac{b-a}{n}.</math>
+%
+% The points in the partition will then be
+% <math display="block">a, \; a + \Delta x, \; a + 2 \Delta x, \; \ldots, \; a + (n-2) \Delta x, \; a + (n - 1)\Delta x, \; b.</math>
+%
+% === Left rule ===
+% [[Image:LeftRiemann2.svg|thumb|right|Left Riemann sum of {{math|''x'' ↦ ''x''<sup>3</sup>}} over [0, 2] using 4 subintervals]]
+% For the left rule, the function is approximated by its values at the left endpoints of the subintervals. This gives multiple rectangles with base {{math|Δ''x''}} and height {{math|''f''(''a'' + ''i''Δ''x'')}}. Doing this for {{math|1=''i'' = 0, 1, ..., ''n'' − 1}}, and summing the resulting areas gives
+% <math display="block">S_\mathrm{left} = \Delta x \left[f(a) + f(a + \Delta x) + f(a + 2 \Delta x) + \dots + f(b - \Delta x)\right].</math>
+%
+% The left Riemann sum amounts to an overestimation if ''f'' is [[monotonically decreasing]] on this interval, and an underestimation if it is [[monotonically increasing]].
+% The error of this formula will be
+% <math display="block">\left\vert\int_{a}^{b} f(x)\, dx - S_\mathrm{left}\right\vert \le \frac{M_1 (b - a)^2}{2n},</math>
+% where <math>M_1</math> is the maximum value of the [[absolute value]] of <math>f^{\prime}(x)</math> over the interval.
+%
+% === Right rule ===
+% [[Image:RightRiemann2.svg|thumb|right|Right Riemann sum of {{math|''x'' ↦ ''x''<sup>3</sup>}} over [0, 2] using 4 subintervals]]
+% For the right rule, the function is approximated by its values at the right endpoints of the subintervals. This gives multiple rectangles with base {{math|Δ''x''}} and height {{math|''f''(''a'' + ''i''Δ''x'')}}. Doing this for {{math|1=''i'' = 1, ..., ''n''}}, and summing the resulting areas gives
+% <math display="block">S_\mathrm{right} = \Delta x \left[f(a + \Delta x) + f(a + 2 \Delta x) + \dots + f(b)\right].</math>
+%
+% The right Riemann sum amounts to an underestimation if ''f'' is [[monotonically decreasing]], and an overestimation if it is [[monotonically increasing]].
+% The error of this formula will be
+% <math display="block">\left\vert\int_{a}^{b} f(x)\, dx - S_\mathrm{right}\right\vert \le \frac{M_1 (b - a)^2}{2n},</math>
+% where <math>M_1</math> is the maximum value of the absolute value of <math>f^{\prime}(x)</math> over the interval.
+%
+% === Midpoint rule ===
+% [[Image:MidRiemann2.svg|thumb|right|Middle Riemann sum of {{math|''x'' ↦ ''x''<sup>3</sup>}} over [0, 2] using 4 subintervals]]
+% For the midpoint rule, the function is approximated by its values at the midpoints of the subintervals. This gives {{math|''f''(''a'' + Δ''x''/2)}} for the first subinterval, {{math|''f''(''a'' + 3Δ''x''/2)}} for the next one, and so on until {{math|''f''(''b'' − Δ''x''/2)}}. Summing the resulting areas gives
+% <math display="block">S_\mathrm{mid} = \Delta x\left[f\left(a + \tfrac{\Delta x}{2}\right) + f\left(a + \tfrac{3\Delta x}{2}\right) + \dots + f \left(b - \tfrac{\Delta x}{2}\right)\right].</math>
+%
+% The error of this formula will be
+% <math display="block">\left\vert\int_a^b f(x)\, dx - S_\mathrm{mid}\right\vert \le \frac{M_2(b - a)^3}{24n^2},</math>
+% where <math>M_2</math> is the maximum value of the absolute value of <math>f^{\prime\prime}(x)</math> over the interval. This error is half of that of the trapezoidal sum; as such the middle Riemann sum is the most accurate approach to the Riemann sum.
+% === Trapezoidal rule ===
+% {{main|Trapezoidal rule}}
+% [[Image:TrapRiemann2.svg|thumb|right|Trapezoidal sum of {{math|''x'' ↦ ''x''<sup>3</sup>}} over {{math|[0, 2]}} using 4 subintervals]]
+% For the trapezoidal rule, the function is approximated by the average of its values at the left and right endpoints of the subintervals. Using the area formula <math>\tfrac{1}{2}h(b_1 + b_2)</math> for a [[trapezoid|trapezium]] with parallel sides {{math|''b''<sub>1</sub>}} and {{math|''b''<sub>2</sub>}}, and height {{mvar|h}}, and summing the resulting areas gives
+% <math display="block">S_\mathrm{trap} = \tfrac{1}{2}\Delta x\left[f(a) + 2f(a + \Delta x) + 2f(a + 2\Delta x) + \dots + f(b)\right].</math>
+%
+% The error of this formula will be
+% <math display="block">\left\vert\int_a^b f(x)\, dx - S_\mathrm{trap}\right\vert \le \frac{M_2(b - a)^3}{12n^2},</math>
+% where <math>M_2</math> is the maximum value of the absolute value of <math>f''(x)</math>.
+%
+% The approximation obtained with the trapezoidal sum for a function is the same as the average of the left hand and right hand sums of that function.
+%
+
+% === Composite Simpson's 1/3 rule ===
+% If the interval of integration <math>[a, b]</math> is in some sense "small", then Simpson's rule with <math>n = 2</math> subintervals will provide an adequate approximation to the exact integral. By "small" we mean that the function being integrated is relatively smooth over the interval <math>[a, b]</math>. For such a function, a smooth quadratic interpolant like the one used in Simpson's rule will give good results.
+%
+% However, it is often the case that the function we are trying to integrate is not smooth over the interval. Typically, this means that either the function is highly oscillatory or lacks derivatives at certain points. In these cases, Simpson's rule may give very poor results. One common way of handling this problem is by breaking up the interval <math>[a, b]</math> into <math>n > 2</math> small subintervals. Simpson's rule is then applied to each subinterval, with the results being summed to produce an approximation for the integral over the entire interval. This sort of approach is termed the ''composite Simpson's 1/3 rule'', or just ''composite Simpson's rule''.
+%
+% Suppose that the interval <math>[a, b]</math> is split up into <math>n</math> subintervals, with <math>n</math> an [[Parity (mathematics)|even number]]. Then, the composite Simpson's rule is given by
+%
+% Dividing the interval <math>[a, b]</math> into <math>n</math> subintervals of length <math>h = (b - a)/n</math> and introducing the points <math>x_i = a + ih</math> for <math>0 \leq i \leq n</math> (in particular, <math>x_0 = a</math> and <math>x_n = b</math>), we have
+% <math display="block">
+% \begin{align}
+%   \int_a^b f(x)\, dx
+%   &\approx \frac{1}{3} h\sum_{i = 1}^{n/2}\big[f(x_{2i - 2}) + 4f(x_{2i - 1}) + f(x_{2i})\big]\\
+%   &= \frac{1}{3} h\big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + 2f(x_4) + \dots + 2f(x_{n - 2}) + 4f(x_{n - 1}) + f(x_n)\big]\\
+%   &= \frac{1}{3} h\left[f(x_0) + 4\sum_{i = 1}^{n/2} f(x_{2i - 1}) + 2\sum_{i = 1}^{n/2 - 1} f(x_{2i}) + f(x_n)\right].
+% \end{align}
+% </math>
+% This composite rule with <math>n = 2</math> corresponds with the regular Simpson's rule of the preceding section.
+%
+% The error committed by the composite Simpson's rule is
+% <math display="block">-\frac{1}{180} h^4(b - a)f^{(4)}(\xi),</math>
+% where <math>\xi</math> is some number between <math>a</math> and <math>b</math>, and <math>h = (b - a)/n</math> is the "step length".{{sfn|Atkinson|1989|pp=257{{ndash}}258}}{{sfn|Süli|Mayers|2003|loc=§7.5}} The error is bounded (in [[absolute value]]) by
+% <math display="block">\frac{1}{180} h^4(b - a) \max_{\xi \in [a, b]} \left|f^{(4)}(\xi)\right|.</math>
+%
+% This formulation splits the interval <math>[a, b]</math> in subintervals of equal length. In practice, it is often advantageous to use subintervals of different lengths and concentrate the efforts on the places where the integrand is less well-behaved. This leads to the [[adaptive Simpson's method]].
+
+
+\section{Derivatives}
+
+\begin{align*}
+\frac{d}{dx} x^n = n x^{n-1}
+\frac{d}{dx} e^x = e^x
+\frac{d}{dx} \ln x = \frac{1}{x}
+\end{align*}
+
+\subsection{Product, Quotient, Chain Rules}
+
+\[
+\frac{d}{dx} [f(x)g(x)] = f'(x)g(x) + f(x)g'(x)
+\]
+
+\[
+\frac{d}{dx} \left( \frac{f(x)}{g(x)} \right)
+=
+\frac{f'(x)g(x) - f(x)g'(x)}{g(x)^2}
+\]
+
+\[
+\frac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)
+\]
+
+\subsection{Partial Derivatives}
+
+
+\[
+\frac{\partial f}{\partial x}
+\]
+
+\[
+\frac{\partial^2 f}{\partial x^2}
+\]
+
+\[
+\nabla f = \left(
+\frac{\partial f}{\partial x},
+\frac{\partial f}{\partial y},
+\frac{\partial f}{\partial z}
+\right)
+\]
+
+
+\section{Integrals}
+
+\emph{Integration by substitution}
+
+\begin{equation}
+\int _{a}^{b}f(g(x)) \cdot g'(x)\,dx=\int _{g(a)}^{g(b)}f(u)\ du
+\end{equation}
+
+\emph{Integration by parts of definite integrals}
+
+
+\begin{align}
+\int _{a}^{b}u(x)v'(x)\,dx&={\Big [}u(x)v(x){\Big ]}_{a}^{b}-\int _{a}^{b}u'(x)v(x)\,dx\\&=u(b)v(b)-u(a)v(a)-\int _{a}^{b}u'(x)v(x)\,dx.
+\end{align}
+
+LIPET/LIATE: logarithmic, inverse trig, polynomial/algebraic, exponential/trigonemetric
+
+
+\subsection{Known anti derivatives}
+
+\[
+\int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)
+\]
+
+\[
+\int \frac{1}{x} \, dx = \ln |x| + C
+\]
+
+\[
+\int e^x \, dx = e^x + C
+\]
+
+\[
+\int \sin x \, dx = -\cos x + C
+\]
+
+\[
+\int \cos x \, dx = \sin x + C
+\]
+
+
+\subsection{Definite Integrals}
+
+\[
+\int_a^b f(x)\,dx = F(b) - F(a)
+\]
+
+
+\subsection{Integration by reduction formulae}
+
+https://en.wikipedia.org/wiki/Integration_by_reduction_formulae
+
+
+\subsection{Multiple Integrals}
+
+\[
+\iint_D f(x,y)\, dA
+\]
+
+\[
+\iiint_E f(x,y,z)\, dV
+\]
+
+\section{Fundamental Theorem of Calculus}
+
+\[
+\frac{d}{dx} \int_a^x f(t)\,dt = f(x)
+\]
+
+
+
+\begin{tabular}{@{}ll@{}}
+\verb!book!    & Default is two-sided. \\
+\verb!report!  & No \verb!\part! divisions. \\
+\verb!article! & No \verb!\part! or \verb!\chapter! divisions. \\
+\verb!letter!  & Letter (?). \\
+\verb!slides!  & Large sans-serif font.
+\end{tabular}
+
+This is a test
+
+% \end{multicols}
+
+\pagebreak
+
+
+% \begin{multicols}{2}
+
+
+\section{Identities}
+
+\subsection{Trig}
+
+\begin{align*}
+\frac{d}{dx} \sin(x) &= \cos(x)\tan(x)\\
+\frac{d}{dx} \cos(x) &= -\sin(x)\tan(x)\\
+\frac{d}{dx} \tan(x) &= \sec ^{2}(x) = {\frac {1}{\cos ^{2}(x)}} = 1+\tan ^{2}(x)\\
+\frac{d}{dx} \sec(x) &= \sec(x)\tan(x)
+\end{align*}
+
+
+\section{FTC}
+
+\begin{align*}
+F(x) &= \int _{a}^{x}f(t)\,dt\\
+F'(x) &= \frac{d}{dx} \left( \int _{a}^{x}f(t)\,dt \right) = f(x) \\
+\end{align*}
+
+\begin{align*}
+F(x) &= \int _{g(x)}^{h(x)}f(t)\,dt\\
+F'(x) &= \frac{d}{dx} \left( \int _{g(x)}^{h(x)} f(t)\,dt \right) = f(g(x))g'(x) + f(h(x))h'(x)\\
+\end{align*}
+
+
+\section{Other stuff}
+
+If I have $f(x) = x^x$ I can use $x = e^{\ln (x)}$ so we get $f(x) = \left( e^{\ln (x)} \right) ^x = e^{x \ln (x)}$
+
+If $f(-x) = f(x)$, the function is even
+If $f(-x) = -f(x)$, the function is off
+
+
+\rule{0.3\linewidth}{0.25pt}
+\scriptsize
+
+Original LaTeX by href{http://wch.github.io/latexsheet/}{http://wch.github.io/latexsheet/}
+
+
+\end{multicols}
+\end{document}

@@ -1,6 +1,11 @@
-LaTeX cheat sheet
+
+
+
+Engineering cheat sheets
 =================
 
-This repository contains the source for the LaTeX cheat sheet.
+Original latex cheat sheet by https://wch.github.io/latexsheet/
 
-Please see https://wch.github.io/latexsheet/
+## Image sources
+
+Riemman Sum graphf By Qef - Own work, Public Domain, https://commons.wikimedia.org/w/index.php?curid=7081804
