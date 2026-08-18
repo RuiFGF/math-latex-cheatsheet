@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{physics} % Provides \bra{}, \ket{}, \bk{}, \ev{}, \mel{}, \norm{}, \tr{}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\tcbset{
+    colback=gray!5!white,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+\newtcolorbox{conceptbox}[1]{
+    colback=blue!3!white,
+    colframe=blue!60!black,
+    title=#1
+}
+
+\newtcolorbox{techniquebox}[1]{
+    colback=green!3!white,
+    colframe=green!50!black,
+    title=#1
+}
+
+\newtcolorbox{formulabox}[1]{
+    colback=orange!3!white,
+    colframe=orange!60!black,
+    title=#1
+}
+
+\title{\textbf{\huge Mathematics of Quantum Computing}\\ \Large Comprehensive Reference, Formulas, and Problem-Solving Techniques}
+%\author{\textbf{Quantum Information \& Computation Reference Series}}
+\date{Last update \today}
+
+\begin{document}
+
+\maketitle
+
+%\tableofcontents
+%\newpage
+
+\section{Linear Algebra Foundations}
+
+Quantum computing is mathematically framed within the architecture of complex Hilbert spaces.
+
+\subsection{Hilbert Spaces and Dirac Notation}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{State Vector (Ket):} An $n$-qubit quantum state is represented as a unit normalized vector $\ket{\psi}$ in a $2^n$-dimensional complex Hilbert space $\mathcal{H} = \mathbb{C}^{2^n}$.
+    \item \textbf{Dual Vector (Bra):} The conjugate transpose (Hermitian adjoint) of a ket $\ket{\psi}$ is the bra $\bra{\psi} = \ket{\psi}^\dagger$.
+    \item \textbf{Inner Product:} For $\ket{\psi} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}$ and $\ket{\phi} = \begin{pmatrix} b_1 \\ b_2 \end{pmatrix}$,
+    \begin{equation}
+        \braket{\psi}{\phi} = \ket{\psi}^\dagger \ket{\phi} = \sum_{i} a_i^* b_i \in \mathbb{C}
+    \end{equation}
+    \textbf{Properties:}
+    \begin{enumerate}
+        \item Conjugate symmetry: $\braket{\psi}{\phi} = \braket{\phi}{\psi}^*$
+        \item Linearity in second argument: $\braket{\psi}{c_1\phi_1 + c_2\phi_2} = c_1\braket{\psi}{\phi_1} + c_2\braket{\psi}{\phi_2}$
+        \item Anti-linearity in first argument: $\braket{c_1\psi_1 + c_2\psi_2}{\phi} = c_1^*\braket{\psi_1}{\phi} + c_2^*\braket{\psi_2}{\phi}$
+        \item Positivity: $\braket{\psi}{\psi} \ge 0$, with equality iff $\ket{\psi} = 0$.
+    \end{enumerate}
+    \item \textbf{Norm and Normalization:} $\|\ket{\psi}\| = \sqrt{\braket{\psi}{\psi}} = 1$.
+    \item \textbf{Outer Product:} Creates an operator maps a ket to another ket:
+    \begin{equation}
+        (\ket{\psi}\bra{\phi})\ket{\chi} = \ket{\psi}\braket{\phi}{\chi}
+    \end{equation}
+\end{itemize}
+
+\subsection{Operators and Special Matrices}
+\begin{conceptbox}{Key Classes of Operators}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hermitian (Self-Adjoint):} $A^\dagger = A$.
+    \begin{itemize}
+        \item All eigenvalues are real: $\lambda_i \in \mathbb{R}$.
+        \item Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+        \item Physical observables are represented by Hermitian operators.
+    \end{itemize}
+    \item \textbf{Unitary:} $U^\dagger U = U U^\dagger = I$.
+    \begin{itemize}
+        \item Preserves inner products: $\braket{U\psi}{U\phi} = \braket{\psi}{\phi}$.
+        \item All eigenvalues have magnitude 1: $\lambda_k = e^{i\theta_k}$.
+        \item Quantum state evolution in closed systems is unitary.
+    \end{itemize}
+    \item \textbf{Projection Operators:} $P^\dagger = P$ and $P^2 = P$.
+    \begin{itemize}
+        \item Eigenvalues are 0 or 1.
+        \item Completeness / Resolution of Identity: $\sum_i P_i = I$ where $P_i = \ket{i}\bra{i}$ for an orthonormal basis $\{\ket{i}\}$.
+    \end{itemize}
+    \item \textbf{Positive Semi-Definite Operators:} $A \ge 0 \iff \bra{\psi}A\ket{\psi} \ge 0, \quad \forall \ket{\psi}$.
+    \begin{itemize}
+        \item Eigenvalues are non-negative: $\lambda_i \ge 0$.
+    \end{itemize}
+\end{itemize}
+\end{conceptbox}
+
+\subsection{Spectral Theorem and Operator Functions}
+By the Spectral Theorem, any Hermitian or Unitary operator $A$ can be diagonalized as:
+\begin{equation}
+    A = \sum_{i} \lambda_i \ket{\lambda_i}\bra{\lambda_i}
+\end{equation}
+where $\lambda_i$ are eigenvalues and $\{\ket{\lambda_i}\}$ is an orthonormal basis of eigenvectors.
+
+\begin{formulabox}{Functions of Operators}
+For a function $f: \mathbb{C} \to \mathbb{C}$ defined on the spectrum of $A$:
+\begin{equation}
+    f(A) = \sum_{i} f(\lambda_i) \ket{\lambda_i}\bra{\lambda_i}
+\end{equation}
+Specifically, for exponentiating matrix $A$ where $A^2 = I$:
+\begin{equation}
+    e^{i \theta A} = \cos(\theta) I + i \sin(\theta) A
+\end{equation}
+\end{formulabox}
+
+\subsection{Tensor Products and Composite Systems}
+For vectors $\ket{v} \in \mathcal{H}_A$ and $\ket{w} \in \mathcal{H}_B$, the tensor product state is $\ket{v} \otimes \ket{w} \in \mathcal{H}_A \otimes \mathcal{H}_B$, often abbreviated as $\ket{v}\ket{w}$ or $\ket{vw}$.
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Matrix Representation (Kronecker Product):}
+    \begin{equation}
+        A \otimes B = \begin{pmatrix}
+        a_{11}B & a_{12}B & \dots \\
+        a_{21}B & a_{22}B & \dots \\
+        \vdots & \vdots & \ddots
+        \end{pmatrix}
+    \end{equation}
+    \item \textbf{Key Algebraic Identities:}
+    \begin{enumerate}
+        \item $(A \otimes B)(C \otimes D) = (AC) \otimes (BD)$
+        \item $(A \otimes B)^\dagger = A^\dagger \otimes B^\dagger$
+        \item $\tr(A \otimes B) = \tr(A) \tr(B)$
+        \item $\det(A \otimes B) = (\det A)^{\dim B} (\det B)^{\dim A}$
+    \end{enumerate}
+\end{itemize}
+
+---
+
+\section{Quantum States and Density Operators}
+
+\subsection{Pure vs. Mixed States}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Pure State:} Fully known quantum state vector $\ket{\psi}$. Density matrix:
+    \begin{equation}
+        \rho = \ket{\psi}\bra{\psi}
+    \end{equation}
+    \item \textbf{Mixed State:} Statistical ensemble of pure states $\{\left(p_i, \ket{\psi_i}\right)\}$ where $p_i \ge 0$ and $\sum_i p_i = 1$:
+    \begin{equation}
+        \rho = \sum_{i} p_i \ket{\psi_i}\bra{\psi_i}
+    \end{equation}
+\end{itemize}
+
+\begin{formulabox}{Density Matrix Properties}
+\begin{enumerate}
+    \item \textbf{Hermiticity:} $\rho^\dagger = \rho$
+    \item \textbf{Trace Normalization:} $\tr(\rho) = 1$
+    \item \textbf{Positive Semi-definiteness:} $\rho \ge 0$ (all eigenvalues $\lambda_i \ge 0$)
+    \item \textbf{Purity Criteria:}
+    \begin{equation}
+        \gamma = \tr(\rho^2) \begin{cases} = 1 & \text{Pure state} \\ < 1 & \text{Mixed state} \end{cases}
+    \end{equation}
+    For a $d$-dimensional space, $\frac{1}{d} \le \tr(\rho^2) \le 1$.
+\end{enumerate}
+\end{formulabox}
+
+\subsection{Bloch Sphere Representation (Single Qubit)}
+Any single qubit pure state can be written as:
+\begin{equation}
+    \ket{\psi} = \cos\left(\frac{\theta}{2}\right)\ket{0} + e^{i\phi}\sin\left(\frac{\theta}{2}\right)\ket{1}, \quad \theta \in [0, \pi], \; \phi \in [0, 2\pi)
+\end{equation}
+Any single qubit density matrix $\rho$ can be represented using the Bloch vector $\vec{r} = (r_x, r_y, r_z)^T \in \mathbb{R}^3$:
+\begin{equation}
+    \rho = \frac{1}{2} \left( I + \vec{r} \cdot \vec{\sigma} \right) = \frac{1}{2} \begin{pmatrix} 1 + r_z & r_x - i r_y \\ r_x + i r_y & 1 - r_z \end{pmatrix}
+\end{equation}
+where $\vec{\sigma} = (X, Y, Z)$ are the Pauli matrices, and $\|\vec{r}\| \le 1$ ($1$ for pure, $<1$ for mixed).
+
+\subsection{Partial Trace and Reduced Density Operator}
+For a composite system $AB$ described by $\rho_{AB}$, the state of subsystem $A$ is given by the partial trace over system $B$:
+\begin{equation}
+    \rho_A = \tr_B(\rho_{AB}) = \sum_{j} (I_A \otimes \bra{j}_B) \rho_{AB} (I_A \otimes \ket{j}_B)
+\end{equation}
+where $\{\ket{j}_B\}$ is any orthonormal basis for $\mathcal{H}_B$.
+
+\subsection{Schmidt Decomposition and Entanglement}
+Any pure bipartite state $\ket{\psi_{AB}} \in \mathcal{H}_A \otimes \mathcal{H}_B$ can be expressed as:
+\begin{equation}
+    \ket{\psi_{AB}} = \sum_{k=1}^{r} \lambda_k \ket{i_k}_A \ket{j_k}_B
+\end{equation}
+where $\lambda_k > 0$ are Schmidt coefficients satisfying $\sum_{k=1}^r \lambda_k^2 = 1$, $\{\ket{i_k}_A\}$ and $\{\ket{j_k}_B\}$ are orthonormal sets, and $r \le \min(\dim\mathcal{H}_A, \dim\mathcal{H}_B)$ is the \textbf{Schmidt Rank}.
+\begin{itemize}[leftmargin=*]
+    \item If $r = 1 \implies \ket{\psi_{AB}}$ is **Separable**.
+    \item If $r > 1 \implies \ket{\psi_{AB}}$ is **Entangled**.
+\end{itemize}
+
+---
+
+\section{Quantum Dynamics and Gates}
+
+\subsection{Pauli Algebra Identities}
+The Pauli matrices are defined as:
+\begin{equation}
+    I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad 
+    X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad 
+    Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad 
+    Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\end{equation}
+
+\begin{formulabox}{Fundamental Pauli Identities}
+\begin{enumerate}
+    \item Unitarity \& Hermiticity: $X^\dagger = X = X^{-1}$, $Y^\dagger = Y = Y^{-1}$, $Z^\dagger = Z = Z^{-1}$.
+    \item Multiplication: $\sigma_i \sigma_j = \delta_{ij} I + i \sum_k \epsilon_{ijk} \sigma_k$.
+    \item Commutator: $[\sigma_i, \sigma_j] = 2i \sum_k \epsilon_{ijk} \sigma_k$.
+    \item Anti-commutator: $\{\sigma_i, \sigma_j\} = 2\delta_{ij} I$.
+    \item Trace property: $\tr(\sigma_i) = 0$ for $\sigma_i \in \{X, Y, Z\}$ and $\tr(\sigma_i \sigma_j) = 2\delta_{ij}$.
+    \item Product of Pauli Vector dot products:
+    \begin{equation}
+        (\vec{a} \cdot \vec{\sigma})(\vec{b} \cdot \vec{\sigma}) = (\vec{a} \cdot \vec{b}) I + i (\vec{a} \times \vec{b}) \cdot \vec{\sigma}
+    \end{equation}
+    \item Rotation Formula:
+    \begin{equation}
+        R_{\hat{n}}(\theta) = e^{-i \frac{\theta}{2} (\hat{n} \cdot \vec{\sigma})} = \cos\left(\frac{\theta}{2}\right) I - i \sin\left(\frac{\theta}{2}\right) (\hat{n} \cdot \vec{\sigma})
+    \end{equation}
+\end{enumerate}
+\end{formulabox}
+
+\subsection{Important Quantum Gates}
+\begin{table}[h!]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Gate} & \textbf{Matrix Representation} & \textbf{Action / Property} \\ \midrule
+Hadamard ($H$) & $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ & $H\ket{0}=\ket{+}, H\ket{1}=\ket{-}$; $H^2=I$ \\
+Phase ($S$) & $\begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}$ & $S = \sqrt{Z} = R_z(\pi/2) e^{i\pi/4}$ \\
+$\pi/8$ ($T$) & $\begin{pmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{pmatrix}$ & $T = \sqrt{S} = R_z(\pi/4) e^{i\pi/8}$ \\
+CNOT & $\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}$ & $\ket{a, b} \mapsto \ket{a, a \oplus b}$ \\
+CZ & $\text{diag}(1, 1, 1, -1)$ & $\ket{a, b} \mapsto (-1)^{a b}\ket{a, b}$ \\
+SWAP & $\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}$ & $\ket{a, b} \mapsto \ket{b, a}$ \\ \bottomrule
+\end{tabular}
+\caption{Common Quantum Gates}
+\end{table}
+
+\begin{conceptbox}{Useful Gate Transformation Identities}
+\begin{itemize}
+    \item $H X H = Z, \quad H Z H = X, \quad H Y H = -Y$
+    \item $S X S^\dagger = Y, \quad S Y S^\dagger = -X, \quad S Z S^\dagger = Z$
+    \item Controlled-Gate Operator Expression:
+    \begin{equation}
+        C(U) = \ket{0}\bra{0} \otimes I + \ket{1}\bra{1} \otimes U
+    \end{equation}
+    \item Conjugation of CNOT by Hadamards: $(H \otimes H) \text{CNOT} (H \otimes H) = \text{CNOT}_{\text{flipped}}$ (swaps control and target).
+\end{itemize}
+\end{conceptbox}
+
+---
+
+\section{Quantum Measurement Theory}
+
+\subsection{Projective (von Neumann) Measurements}
+A projective measurement is described by a set of Hermitian projection operators $\{P_m\}$ satisfying $\sum_m P_m = I$ and $P_m P_{m'} = \delta_{m m'} P_m$.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Probability of outcome $m$:}
+    \begin{equation}
+        p(m) = \bra{\psi} P_m \ket{\psi} = \tr(P_m \rho)
+    \end{equation}
+    \item \textbf{Post-measurement state:}
+    \begin{equation}
+        \ket{\psi'} = \frac{P_m \ket{\psi}}{\sqrt{p(m)}} \quad \text{or} \quad \rho' = \frac{P_m \rho P_m}{\tr(P_m \rho)}
+    \end{equation}
+    \item \textbf{Expectation Value of Observable $A = \sum_m m P_m$:}
+    \begin{equation}
+        \langle A \rangle = \bra{\psi} A \ket{\psi} = \tr(A \rho)
+    \end{equation}
+    \item \textbf{Variance:}
+    \begin{equation}
+        (\Delta A)^2 = \langle A^2 \rangle - \langle A \rangle^2 = \tr(A^2 \rho) - (\tr(A\rho))^2
+    \end{equation}
+\end{itemize}
+
+\subsection{POVMs (Positive Operator-Valued Measures)}
+When the post-measurement state is not required, general quantum measurement is defined by POVM elements $\{E_m\}$:
+\begin{equation}
+    E_m = M_m^\dagger M_m \ge 0, \quad \sum_{m} E_m = I
+\end{equation}
+Probability of outcome $m$ is $p(m) = \tr(E_m \rho)$.
+
+---
+
+\section{Quantum Algorithms and Core Mathematical Tools}
+
+\subsection{Quantum Fourier Transform (QFT)}
+The QFT maps orthonormal basis states $\ket{x}$ to superposition states:
+\begin{equation}
+    QFT \ket{x} = \frac{1}{\sqrt{N}} \sum_{y=0}^{N-1} e^{\frac{2\pi i x y}{N}} \ket{y}, \quad N = 2^n
+\end{equation}
+Product representation for $x = x_1 x_2 \dots x_n$ (binary fraction $0.x_1 x_2 \dots x_n = \sum_l x_l 2^{-l}$):
+\begin{equation}
+    QFT \ket{x_1 x_2 \dots x_n} = \frac{1}{\sqrt{2^n}} \left( \ket{0} + e^{2\pi i 0.x_n}\ket{1} \right) \otimes \dots \otimes \left( \ket{0} + e^{2\pi i 0.x_1 x_2 \dots x_n}\ket{1} \right)
+\end{equation}
+
+\subsection{Phase Kickback Mechanism}
+If $U\ket{u} = e^{2\pi i \phi}\ket{u}$, applying controlled-$U$ with control qubit in state $\frac{1}{\sqrt{2}}(\ket{0}+\ket{1})$ yields:
+\begin{equation}
+    C(U) \left( \frac{\ket{0}+\ket{1}}{\sqrt{2}} \otimes \ket{u} \right) = \left( \frac{\ket{0} + e^{2\pi i \phi}\ket{1}}{\sqrt{2}} \right) \otimes \ket{u}
+\end{equation}
+The phase of the eigenvector is "kicked back" onto the control qubit state.
+
+\subsection{Grover Search Dynamics}
+Grover iteration operator: $G = (2\ket{s}\bra{s} - I) O$, where $\ket{s} = \frac{1}{\sqrt{N}}\sum_{x=0}^{N-1} \ket{x}$ and $O = I - 2\ket{\omega}\bra{\omega}$.
+\begin{itemize}[leftmargin=*]
+    \item Dynamics reduces to 2D subspace spanned by target state $\ket{\omega}$ and uniform state over non-targets $\ket{\omega^\perp}$.
+    \item Optimal number of Grover iterations:
+    \begin{equation}
+        R \approx \left\lfloor \frac{\pi}{4}\sqrt{\frac{N}{M}} \right\rfloor
+    \end{equation}
+    where $M$ is the number of solutions and $N$ total items.
+\end{itemize}
+
+---
+
+\section{Quantum Noise, Distance Measures \& Entropy}
+
+\subsection{Kraus Representation (Quantum Operations)}
+Any trace-preserving completely positive map (TPCPM) $\mathcal{E}(\rho)$ can be represented as:
+\begin{equation}
+    \mathcal{E}(\rho) = \sum_{k} E_k \rho E_k^\dagger, \quad \text{with} \quad \sum_{k} E_k^\dagger E_k = I
+\end{equation}
+
+\subsection{Distance Measures}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Trace Distance:}
+    \begin{equation}
+        D(\rho, \sigma) = \frac{1}{2} \tr|\rho - \sigma| = \frac{1}{2} \tr \sqrt{(\rho - \sigma)^\dagger(\rho - \sigma)} = \frac{1}{2} \sum_i |\lambda_i|
+    \end{equation}
+    where $\lambda_i$ are the eigenvalues of $\rho - \sigma$.
+    \item \textbf{Fidelity:}
+    \begin{equation}
+        F(\rho, \sigma) = \left( \tr \sqrt{\sqrt{\rho}\sigma\sqrt{\rho}} \right)^2
+    \end{equation}
+    If $\rho = \ket{\psi}\bra{\psi}$ is pure: $F(\ket{\psi}, \sigma) = \bra{\psi}\sigma\ket{\psi}$.
+\end{itemize}
+
+\subsection{von Neumann Entropy}
+\begin{equation}
+    S(\rho) = -\tr(\rho \log_2 \rho) = -\sum_{i} \lambda_i \log_2 \lambda_i
+\end{equation}
+\begin{itemize}[leftmargin=*]
+    \item $S(\rho) = 0$ if and only if $\rho$ is a pure state.
+    \item $S(\rho) = \log_2 d$ for maximally mixed state in $d$-dimensional space.
+\end{itemize}
+
+---
+
+\section{Problem-Solving Techniques and Exam Shortcuts}
+
+\begin{techniquebox}{Technique 1: Quick Matrix Exponentiation via Projectors}
+If an operator $A$ satisfies $A^2 = I$, then for any scalar $\theta$:
+\begin{equation}
+    e^{i \theta A} = \cos(\theta) I + i \sin(\theta) A
+\end{equation}
+\textbf{Proof / Application:} Use Taylor series:
+$e^{i\theta A} = \sum_{k=0}^\infty \frac{(i\theta)^k A^k}{k!} = \sum_{even} \frac{(i\theta)^k}{k!} I + \sum_{odd} \frac{(i\theta)^k}{k!} A = \cos(\theta)I + i\sin(\theta)A$.
+
+\textit{Example:} $R_x(\theta) = e^{-i \frac{\theta}{2} X} = \cos\left(\frac{\theta}{2}\right) I - i \sin\left(\frac{\theta}{2}\right) X$.
+\end{techniquebox}
+
+\begin{techniquebox}{Technique 2: Fast Partial Trace Calculation}
+To compute $\rho_A = \tr_B(\rho_{AB})$ for $\rho_{AB} = \sum_{ij, kl} c_{ij,kl} \ket{i}\bra{j}_A \otimes \ket{k}\bra{l}_B$:
+\begin{equation}
+    \rho_A = \sum_{ij, kl} c_{ij,kl} \ket{i}\bra{j}_A \tr(\ket{k}\bra{l}_B) = \sum_{ij, k} c_{ik,jk} \ket{i}\bra{j}_A
+\end{equation}
+Simply sum over matching indices $k = l$ for subsystem $B$.
+\end{techniquebox}
+
+\begin{techniquebox}{Technique 3: Commutator Calculus \& BCH Formula}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Baker-Campbell-Hausdorff (BCH) Formula:}
+    If $[A, [A, B]] = [B, [A, B]] = 0$, then:
+    \begin{equation}
+        e^A e^B = e^{A + B + \frac{1}{2}[A, B]}
+    \end{equation}
+    \item \textbf{Hadamard Lemma:}
+    \begin{equation}
+        e^{A} B e^{-A} = B + [A, B] + \frac{1}{2!} [A, [A, B]] + \frac{1}{3!} [A, [A, [A, B]]] + \dots
+    \end{equation}
+\end{itemize}
+\end{techniquebox}
+
+\begin{techniquebox}{Technique 4: Computing Schmidt Coefficients}
+To find the Schmidt decomposition of $\ket{\psi_{AB}}$:
+\begin{enumerate}
+    \item Construct the density matrix $\rho_{AB} = \ket{\psi_{AB}}\bra{\psi_{AB}}$.
+    \item Compute the reduced density matrix $\rho_A = \tr_B(\rho_{AB})$.
+    \item Find eigenvalues $\mu_k$ of $\rho_A$.
+    \item The non-zero Schmidt coefficients are $\lambda_k = \sqrt{\mu_k}$.
+\end{enumerate}
+\end{techniquebox}
+
+\begin{techniquebox}{Technique 5: Trace Identities \& Measurement Expectations}
+To quickly evaluate expectation values:
+\begin{itemize}[leftmargin=*]
+    \item For single qubit $\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})$ and observable $A = a_0 I + \vec{a}\cdot\vec{\sigma}$:
+    \begin{equation}
+        \langle A \rangle = \tr(A \rho) = a_0 + \vec{a} \cdot \vec{r}
+    \end{equation}
+    \item Proof: $\tr(I) = 2$, $\tr(\sigma_i) = 0$, $\tr((\vec{a}\cdot\vec{\sigma})(\vec{r}\cdot\vec{\sigma})) = 2(\vec{a}\cdot\vec{r})$.
+\end{itemize}
+\end{techniquebox}
+
+\end{document}
